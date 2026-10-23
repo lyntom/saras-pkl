@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'SARAS - Kepala Bidang')</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gray-50 overflow-y-scroll">
+
+    <!-- HEADER / NAVBAR KEPALA BIDANG -->
+    <header class="bg-[#349123] text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            
+            <!-- Logo & Judul -->
+            <div class="flex items-center space-x-2">
+                <img src="{{ asset('asset/logoSamarinda.png') }}" alt="Logo Samarinda" class="h-9 w-auto">
+                <span class="text-2xl font-bold tracking-wider">
+                    <span class="text-white">SA</span><span class="text-yellow-400">RAS</span>
+                </span>
+            </div>
+
+            <!-- Menu Navigasi KEPALA BIDANG -->
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                <a href="{{ url('/kabid/dashboard') }}" class="relative py-1 {{ request()->is('kabid/dashboard*') ? 'text-white font-semibold after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-yellow-400' : 'text-gray-100 hover:text-yellow-200 transition' }}">Dashboard</a>
+                
+                <a href="{{ url('/kabid/disposisi') }}" class="relative py-1 {{ request()->is('kabid/disposisi*') ? 'text-white font-semibold after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-yellow-400' : 'text-gray-100 hover:text-yellow-200 transition' }}">Disposisi Saya</a>
+                
+                <a href="{{ url('/kabid/undangan') }}" class="relative py-1 {{ request()->is('kabid/undangan*') ? 'text-white font-semibold after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-yellow-400' : 'text-gray-100 hover:text-yellow-200 transition' }}">Undangan</a>
+            </nav>
+
+            <!-- User Profile & Logout -->
+            <div class="flex items-center space-x-4 text-sm font-medium">
+                <a href="{{ url('/kabid/profil') }}" class="text-gray-100 hover:text-yellow-200 transition">
+                    Selamat Datang, <span class="text-yellow-400 font-semibold">Kepala Bidang</span>
+                </a>
+                
+                <form action="{{ route('logout') }}" method="POST" class="inline">
+                    @csrf
+                    <button type="submit" class="bg-[#8b0000] hover:bg-[#6b0000] text-white px-3.5 py-1.5 rounded-md text-xs font-semibold shadow transition cursor-pointer">
+                        Log Out
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-grow w-full">
+        @yield('content')
+    </main>
+
+</body>
+</html>
