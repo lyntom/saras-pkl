@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # URL dokumen lama tetap melewati otorisasi walau symlink storage masih ada.
+    RewriteRule ^storage/(surat-masuk|surat-keluar|laporan-disposisi)(/|$) index.php [L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
