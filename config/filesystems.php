@@ -74,7 +74,8 @@ return [
     */
 
     'links' => [
-        public_path('storage') => storage_path('app/public'),
+        // Dokumen arsip dilayani lewat controller berotorisasi, bukan symlink.
+        public_path('storage/foto-profil') => storage_path('app/public/foto-profil'),
     ],
 
 ];
